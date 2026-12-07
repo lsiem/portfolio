@@ -25,9 +25,9 @@
     "geist": "1.7.2"
   },
   "devDependencies": {
-    "@content-collections/core": "^0.15.3",
+    "@content-collections/core": "^0.15.5",
     "@content-collections/mdx": "^0.2.2",
-    "@content-collections/next": "^0.2.11",
+    "@content-collections/next": "^0.2.12",
     "@playwright/test": "^1.62.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^26",
