@@ -34,14 +34,14 @@ importers:
         version: 0.0.1
     devDependencies:
       '@content-collections/core':
-        specifier: ^0.15.3
-        version: 0.15.3(typescript@6.0.3)
+        specifier: ^0.15.5
+        version: 0.15.5(typescript@6.0.3)
       '@content-collections/mdx':
         specifier: ^0.2.2
-        version: 0.2.2(@content-collections/core@0.15.3(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 0.2.2(@content-collections/core@0.15.5(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@content-collections/next':
-        specifier: ^0.2.11
-        version: 0.2.11(@content-collections/core@0.15.3(typescript@6.0.3))(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.63.0)(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+        specifier: ^0.2.12
+        version: 0.2.12(@content-collections/core@0.15.5(typescript@6.0.3))(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.63.0)(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       '@playwright/test':
         specifier: ^1.62.1
         version: 1.63.0
@@ -157,13 +157,13 @@ packages:
     resolution: {integrity: sha512-WCsemW40Cpc6gouC1SrY6PBaZ+oLRlEVY9XBvZBI7il/HyUrb2nJ505wE1MHEFyDZNnrWDEuy4jL50WVHfTTSQ==}
     engines: {node: '>=6.9.0'}
 
-  '@content-collections/core@0.15.3':
-    resolution: {integrity: sha512-0tdMU9I6U1wQWh8/TcKbcSKWOzICujaWFpogltiZ7trDh8q7RSAEmO4QOs4+wrd2QtMgRmOcFgmT7P8iElH3jw==}
+  '@content-collections/core@0.15.5':
+    resolution: {integrity: sha512-4qFEXxm/qIBw2Pokdxu1m/oSCZ8N788S6KHMXI0y/ZWUQF3SoAZisgB7bXcA2Pxb+x9nhlQ9zaRETd5bVbkTkA==}
     peerDependencies:
       typescript: ^5.0.2 || ^6.0.0 || ^7.0.0
 
-  '@content-collections/integrations@0.5.0':
-    resolution: {integrity: sha512-1en7r518sct0Y8CQ5IsuuBN4uAmtNLaWuxmseW43OxeXyj43Uu2aPBfbopjL4b5xH8WZBdDrrPmikgOl42U46A==}
+  '@content-collections/integrations@0.6.0':
+    resolution: {integrity: sha512-G9es7vz4ZPTzamuuUF0RzdWP1WsBRpKMbQyKcjfk/XJudtXwWQCwRXtgpxRFFzW+Z3QhuFjIT4f8k/JdAr0DGQ==}
     peerDependencies:
       '@content-collections/core': 0.x
 
@@ -174,8 +174,8 @@ packages:
       react: '>= 18'
       react-dom: '>= 18'
 
-  '@content-collections/next@0.2.11':
-    resolution: {integrity: sha512-/JV+QEXjsWRD5Qn9uBiMUB/2ml66wCRllG6PuJUpOH7PMT4cy/Qk5UnIEpfjdINF6rxfXjUtv8z9Q8QWxR6ZQg==}
+  '@content-collections/next@0.2.12':
+    resolution: {integrity: sha512-do6DXKIfUtI9hoCwTD3F6ilgQKSx6uCxs0wLnfpCVTINm8AOLdxfVTt1zg1G1766ASN+xOwlba2oPVVcdi/W5w==}
     peerDependencies:
       '@content-collections/core': 0.x
       next: ^12 || ^13 || ^14 || ^15 || ^16
@@ -3300,7 +3300,7 @@ snapshots:
       '@babel/helper-string-parser': 7.29.13
       '@babel/helper-validator-identifier': 7.29.7
 
-  '@content-collections/core@0.15.3(typescript@6.0.3)':
+  '@content-collections/core@0.15.5(typescript@6.0.3)':
     dependencies:
       '@11ty/gray-matter': 3.0.0
       '@standard-schema/spec': 1.1.0
@@ -3315,13 +3315,13 @@ snapshots:
       typescript: 6.0.3
       yaml: 2.9.1
 
-  '@content-collections/integrations@0.5.0(@content-collections/core@0.15.3(typescript@6.0.3))':
+  '@content-collections/integrations@0.6.0(@content-collections/core@0.15.5(typescript@6.0.3))':
     dependencies:
-      '@content-collections/core': 0.15.3(typescript@6.0.3)
+      '@content-collections/core': 0.15.5(typescript@6.0.3)
 
-  '@content-collections/mdx@0.2.2(@content-collections/core@0.15.3(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@content-collections/mdx@0.2.2(@content-collections/core@0.15.5(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@content-collections/core': 0.15.3(typescript@6.0.3)
+      '@content-collections/core': 0.15.5(typescript@6.0.3)
       esbuild: 0.25.12
       mdx-bundler: 10.1.1(esbuild@0.25.12)
       react: 19.3.1
@@ -3330,10 +3330,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@content-collections/next@0.2.11(@content-collections/core@0.15.3(typescript@6.0.3))(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.63.0)(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
+  '@content-collections/next@0.2.12(@content-collections/core@0.15.5(typescript@6.0.3))(next@16.4.5(@babel/core@7.29.13)(@playwright/test@1.63.0)(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
-      '@content-collections/core': 0.15.3(typescript@6.0.3)
-      '@content-collections/integrations': 0.5.0(@content-collections/core@0.15.3(typescript@6.0.3))
+      '@content-collections/core': 0.15.5(typescript@6.0.3)
+      '@content-collections/integrations': 0.6.0(@content-collections/core@0.15.5(typescript@6.0.3))
       next: 16.4.5(@babel/core@7.29.13)(@playwright/test@1.63.0)(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
   '@eloqnt/config@0.1.1': {}
