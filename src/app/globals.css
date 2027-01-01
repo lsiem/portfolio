@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Agent skills are full of example class names; keep them out of the build. */
+@source not "../../.claude";
 
 /* Dark is the default; [data-theme="light"] is the opt-in override. */
 :root {

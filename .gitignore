@@ -67,5 +67,9 @@ google-cloud-cli-*.tar.gz
 .antigravity/
 .serena/
 
-# local agent/tooling state
-.claude/
+# local agent/tooling state — except the project skills we share on purpose
+.claude/*
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/ui-ux-pro-max/
+__pycache__/
