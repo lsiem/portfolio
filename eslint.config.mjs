@@ -18,6 +18,8 @@ const eslintConfig = defineConfig([
     // explicitly — otherwise `eslint` descends into them and lints files it
     // must not.
     "google-cloud-sdk/**",
+    // Vendored agent skills, not site code.
+    ".claude/**",
     // content-collections build output — generated, regenerated each build.
     ".content-collections/**",
   ]),
