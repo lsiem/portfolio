@@ -10,6 +10,8 @@ const ROUTES = [
   "/de/about",
   "/de/impressum",
   "/en/datenschutz",
+  "/de/stratflow",
+  "/en/stratflow",
 ];
 
 for (const route of ROUTES) {
@@ -30,6 +32,15 @@ for (const route of ROUTES) {
 test("root redirects to the German default", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveURL(/\/de$/);
+});
+
+test("the StratFlow address opens the English page on this site", async ({ page }) => {
+  const response = await page.goto("/stratflow");
+  expect(response?.status()).toBe(200);
+  await expect(page).toHaveURL(/\/en\/stratflow$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("StratFlow");
+  // The app is not public, so the page must not send visitors there.
+  await expect(page.locator('a[href*="stratflow.lsiem.de"]')).toHaveCount(0);
 });
 
 test("unknown pages return 404", async ({ page }) => {

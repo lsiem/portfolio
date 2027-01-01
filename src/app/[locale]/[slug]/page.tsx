@@ -10,7 +10,7 @@ import { localeAlternates, openGraphMetadata, siteMetadataBase } from "@/lib/seo
 
 type Props = Readonly<{ params: Promise<{ locale: string; slug: string }> }>;
 
-// Only about, impressum and datenschutz render; anything else is a 404.
+// Only the MDX files in content/*/pages render; anything else is a 404.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
