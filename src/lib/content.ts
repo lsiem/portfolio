@@ -1,6 +1,6 @@
 import { allCaseStudies, allPages } from "content-collections";
-import { career as careerDe, careerIntro as careerIntroDe } from "../../content/de/career";
-import { career as careerEn, careerIntro as careerIntroEn } from "../../content/en/career";
+import { career as careerDe } from "../../content/de/career";
+import { career as careerEn } from "../../content/en/career";
 import { certificates as certificatesDe, methods as methodsDe } from "../../content/de/certificates";
 import { certificates as certificatesEn, methods as methodsEn } from "../../content/en/certificates";
 import { contact as contactDe } from "../../content/de/contact";
@@ -27,7 +27,6 @@ export type Locale = "de" | "en";
 const CONTENT = {
   de: {
     career: careerDe as CareerEntry[],
-    careerIntro: careerIntroDe,
     projects: projectsDe as Project[],
     skillDomains: skillDomainsDe as SkillDomain[],
     contact: contactDe as ContactInfo,
@@ -36,7 +35,6 @@ const CONTENT = {
   },
   en: {
     career: careerEn as CareerEntry[],
-    careerIntro: careerIntroEn,
     projects: projectsEn as Project[],
     skillDomains: skillDomainsEn as SkillDomain[],
     contact: contactEn as ContactInfo,

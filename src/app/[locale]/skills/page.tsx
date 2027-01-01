@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowLeft } from "@/components/icons";
+import { BackLink } from "@/components/back-link";
+import { LevelMeter } from "@/components/level-meter";
 import { SkillMatrixExplorer } from "@/components/skill-matrix-explorer";
-import { Link } from "@/i18n/navigation";
 import { getSkillMatrix } from "@/lib/content";
 import { localeAlternates, openGraphMetadata, siteMetadataBase } from "@/lib/seo";
 
@@ -34,27 +34,21 @@ export default async function SkillsPage({ params }: Props) {
   const rows = getSkillMatrix(locale);
 
   return (
-    <main id="main-content" tabIndex={-1} className="relative isolate outline-none">
-      <div aria-hidden="true" className="bg-grid absolute inset-x-0 top-0 -z-10 h-96" />
+    <main id="main-content" tabIndex={-1} className="outline-none">
       <div className="mx-auto w-full max-w-6xl px-4 pb-24 pt-12 sm:px-6 sm:pt-16">
-        <Link
-          href="/#skills"
-          className="inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-fg"
-        >
-          <ArrowLeft />
-          {t("back")}
-        </Link>
+        <BackLink href="/#skills">{t("back")}</BackLink>
         <header className="mt-8 max-w-2xl">
-          <p className="eyebrow">{t("eyebrow")}</p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">{t("title")}</h1>
+          <h1 className="display mt-6 text-4xl sm:text-5xl">{t("title")}</h1>
           <p className="mt-4 text-lg leading-relaxed text-muted">{t("intro")}</p>
         </header>
 
-        <dl className="mt-8 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
           {([1, 2, 3, 4] as const).map((level) => (
-            <div key={level} className="bg-surface p-4">
-              <dt className="font-mono text-sm font-semibold text-accent">{"+".repeat(level)}</dt>
-              <dd className="mt-1.5 text-sm leading-relaxed text-muted">{t(`level${level}`)}</dd>
+            <div key={level}>
+              <dt className="text-accent">
+                <LevelMeter level={level} label={t("levelAria", { level })} />
+              </dt>
+              <dd className="mt-2 leading-relaxed text-muted">{t(`level${level}`)}</dd>
             </div>
           ))}
         </dl>

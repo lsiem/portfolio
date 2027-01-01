@@ -22,9 +22,9 @@ export function CopyEmailButton({ email }: { email: string }) {
     <button
       type="button"
       onClick={copy}
-      className="inline-flex h-11 items-center gap-2 rounded-md border border-border px-4 font-mono text-sm text-muted transition-colors hover:border-border-strong hover:text-fg"
+      className="button button-quiet"
     >
-      {copied ? <Check className="text-ok" /> : <Copy />}
+      {copied ? <Check /> : <Copy />}
       <span aria-live="polite">{copied ? t("copied") : t("copyEmail")}</span>
     </button>
   );

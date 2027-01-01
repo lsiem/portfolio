@@ -8,6 +8,7 @@
     "check:content": "tsx scripts/check-content-parity.ts",
     "prebuild": "pnpm check:content",
     "build": "next build",
+    "build:led": "tsx scripts/build-led.ts",
     "build:cv": "tsx scripts/cv/build-cv.ts",
     "start": "next start",
     "lint": "eslint",
@@ -21,8 +22,7 @@
     "next-intl": "^4.14.9",
     "react": "~19.3.1",
     "react-dom": "~19.3.1",
-    "server-only": "^0.0.1",
-    "geist": "1.7.2"
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@content-collections/core": "^0.15.3",

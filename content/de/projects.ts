@@ -4,6 +4,7 @@ import type { Project } from "../shared/types";
 export const projects = [
   {
     slug: "elia",
+    place: "health",
     title: "ELIA – interner KI-Assistent",
     context: "ITSC GmbH · Product Owner",
     summary:
@@ -13,6 +14,8 @@ export const projects = [
   },
   {
     slug: "vidama-mediathek",
+    place: "shop",
+    flow: ["Zentral hochgeladen", "Regional zugewiesen", "Im Shop abgespielt"],
     title: "Vertriebspartner-Mediathek für EWE & osnatel",
     context: "Vidama GmbH · Alleinentwickler",
     summary:
@@ -24,6 +27,7 @@ export const projects = [
   },
   {
     slug: "disy-one",
+    place: "shop",
     title: "Disy-One – Digital-Signage-Plattform",
     context: "Vidama GmbH",
     summary:
@@ -34,6 +38,7 @@ export const projects = [
   },
   {
     slug: "sport-event-controller",
+    place: "hall",
     title: "Sport Event Controller",
     context: "Für VfL Oldenburg Handball & Buxtehuder SV",
     summary:
@@ -43,6 +48,7 @@ export const projects = [
   },
   {
     slug: "immobilienbaukasten",
+    place: "web",
     title: "Immobilienbaukasten",
     context: "Für die Schlüssel Gruppe GmbH",
     summary:
@@ -53,6 +59,7 @@ export const projects = [
   },
   {
     slug: "ferrero-foto-aktion",
+    place: "web",
     title: "Ferrero Foto-Aktion",
     context: "Marketingkampagne",
     summary:
@@ -62,6 +69,7 @@ export const projects = [
   },
   {
     slug: "kundenportal-imke-folkerts",
+    place: "web",
     title: "Kundenportal Imke Folkerts",
     context: "Fotografin · Webportal",
     summary:
@@ -71,6 +79,7 @@ export const projects = [
   },
   {
     slug: "website-jr-purtec",
+    place: "web",
     title: "Website JR PurTec",
     context: "Webentwicklung",
     summary:

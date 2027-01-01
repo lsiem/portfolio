@@ -4,6 +4,7 @@ import type { Project } from "../shared/types";
 export const projects = [
   {
     slug: "elia",
+    place: "health",
     title: "ELIA – internal AI assistant",
     context: "ITSC GmbH · Product Owner",
     summary:
@@ -13,6 +14,8 @@ export const projects = [
   },
   {
     slug: "vidama-mediathek",
+    place: "shop",
+    flow: ["Uploaded centrally", "Assigned by region", "Played in the shop"],
     title: "Sales-partner media library for EWE & osnatel",
     context: "Vidama GmbH · Sole developer",
     summary:
@@ -24,6 +27,7 @@ export const projects = [
   },
   {
     slug: "disy-one",
+    place: "shop",
     title: "Disy-One – digital signage platform",
     context: "Vidama GmbH",
     summary:
@@ -34,6 +38,7 @@ export const projects = [
   },
   {
     slug: "sport-event-controller",
+    place: "hall",
     title: "Sport Event Controller",
     context: "For VfL Oldenburg Handball & Buxtehuder SV",
     summary:
@@ -43,6 +48,7 @@ export const projects = [
   },
   {
     slug: "immobilienbaukasten",
+    place: "web",
     title: "Real-estate site builder",
     context: "For Schlüssel Gruppe GmbH",
     summary:
@@ -53,6 +59,7 @@ export const projects = [
   },
   {
     slug: "ferrero-foto-aktion",
+    place: "web",
     title: "Ferrero photo campaign",
     context: "Marketing campaign",
     summary:
@@ -62,6 +69,7 @@ export const projects = [
   },
   {
     slug: "kundenportal-imke-folkerts",
+    place: "web",
     title: "Client portal Imke Folkerts",
     context: "Photographer · Web portal",
     summary:
@@ -71,6 +79,7 @@ export const projects = [
   },
   {
     slug: "website-jr-purtec",
+    place: "web",
     title: "Website JR PurTec",
     context: "Web development",
     summary:

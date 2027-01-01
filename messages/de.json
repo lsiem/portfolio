@@ -12,7 +12,8 @@
     "skills": "Fähigkeiten",
     "about": "Über mich",
     "contact": "Kontakt",
-    "matrix": "Skill-Matrix"
+    "matrix": "Skill-Matrix",
+    "menu": "Menü"
   },
   "common": {
     "switchLocale": "English",
@@ -26,45 +27,33 @@
   },
   "hero": {
     "ctaProjects": "Projekte ansehen",
-    "ctaCv": "Lebenslauf (PDF)",
-    "ctaContact": "Kontakt",
-    "terminalLabel": "Profil im Überblick",
-    "keyRole": "rolle",
-    "keyFocus": "fokus",
-    "keyLocation": "standort",
-    "keyExperience": "erfahrung",
-    "keyStatus": "status",
-    "focus": "KI-Agenten, Plattformbetrieb, Full-Stack",
-    "experience": "5+ Jahre",
-    "statYears": "Jahre Erfahrung",
-    "statProjects": "Projekte",
-    "statSkills": "bewertete Skills",
-    "statCerts": "Red-Hat-Zertifikate"
+    "ctaCv": "Lebenslauf (PDF)"
   },
   "career": {
-    "title": "Werdegang",
+    "intro": "Vom Full-Stack-Entwickler und CTO über den Betrieb von Container-Plattformen zur Produktverantwortung für KI-Agenten.",
     "stack": "Umfeld",
     "referenceOnRequest": "Vollständiges Zeugnis auf Anfrage",
     "quote": "„{text}“"
   },
   "projects": {
-    "title": "Projekte",
-    "intro": "Vom KI-Assistenten bis zur Live-Mediensteuerung: Systeme, die im echten Betrieb laufen.",
+    "intro": "Meine Software läuft in Krankenkassen-IT, Shops und Sporthallen. Hier ist, wo und was sie dort tut.",
     "visit": "Projekt besuchen",
     "caseStudy": "Case Study lesen",
-    "flagship": "Aktuelles Produkt"
+    "flow": "Weg eines Kampagnenfilms",
+    "place": {
+      "health": "In der Krankenkassen-IT",
+      "shop": "Im Shop",
+      "hall": "In der Sporthalle",
+      "web": "Im Web"
+    }
   },
   "skills": {
-    "title": "Fähigkeiten",
-    "intro": "Kernfähigkeiten mit Erfahrung in Jahren. Die vollständige Matrix mit allen bewerteten Technologien gibt es separat.",
-    "years": "{years} J.",
-    "yearsAria": "{years, plural, one {# Jahr} other {# Jahre}} Erfahrung",
-    "matrixTitle": "Vollständige Skill-Matrix",
-    "matrixText": "{count} bewertete Einträge aus Softwareentwicklung und IT-Infrastruktur, durchsuchbar und nach Kenntnisgrad filterbar.",
-    "matrixCta": "Matrix öffnen"
+    "intro": "Womit ich am längsten arbeite, in Jahren.",
+    "years": "{years, plural, one {# Jahr} other {# Jahre}}",
+    "matrixText": "Alle {count} bewerteten Technologien, durchsuchbar und nach Kenntnisgrad filterbar.",
+    "matrixCta": "Skill-Matrix öffnen"
   },
   "matrix": {
-    "eyebrow": "Skill-Matrix",
     "title": "Alle Technologien, ehrlich bewertet",
     "intro": "Grundlage sind zwei Selbsteinschätzungs-Matrizen für Softwareentwicklung und IT-Infrastruktur. Aufgeführt ist nur, was eine Bewertung hat.",
     "search": "Technologie suchen",
@@ -86,12 +75,10 @@
     "back": "Zurück zur Übersicht"
   },
   "credentials": {
-    "title": "Zertifikate & Methoden",
     "certificates": "Zertifikate",
     "methods": "Produkt & Methoden"
   },
   "about": {
-    "title": "Über mich",
     "readMore": "Mehr über mich",
     "photoAlt": "Comic-Porträt von Lasse Siemoneit"
   },
@@ -100,7 +87,6 @@
     "summary": "{count} Beiträge in den letzten 12 Monaten"
   },
   "contact": {
-    "title": "Kontakt",
     "headline": "Lass uns über dein Vorhaben sprechen.",
     "intro": "Ob Produktverantwortung, Plattform oder Software: Ich freue mich über deine Nachricht.",
     "copyEmail": "E-Mail kopieren",
@@ -119,7 +105,6 @@
     "skipToContent": "Zum Inhalt springen"
   },
   "caseStudy": {
-    "eyebrow": "Case Study",
     "role": "Rolle",
     "period": "Zeitraum",
     "stack": "Stack",
