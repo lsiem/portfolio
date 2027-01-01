@@ -33,7 +33,7 @@ content/
   de/ en/                  # identical structure per locale
     career.ts projects.ts skills.ts certificates.ts contact.ts
     case-studies/*.mdx
-    pages/*.mdx            # about, impressum, datenschutz
+    pages/*.mdx            # about, impressum, datenschutz, stratflow
 messages/{de,en}.json      # UI strings
 public/cv/                 # CV downloads (PDF, de + en) — regenerate with `pnpm build:cv`
 ```

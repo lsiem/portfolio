@@ -25,6 +25,18 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        // Startup programme applications name lsiem.de/stratflow as the website
+        // and their reviewers read English. Without this rule the locale
+        // middleware would send them to the German page.
+        source: "/stratflow",
+        destination: "/en/stratflow",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {
