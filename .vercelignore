@@ -10,3 +10,6 @@ node_modules
 # Local tooling installs accidentally present in the working tree
 google-cloud-sdk
 google-cloud-cli-*.tar.gz
+
+# Agent skills — not needed for builds
+.claude
