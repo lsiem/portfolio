@@ -15,7 +15,7 @@ export function LocaleSwitcher() {
       locale={target}
       lang={target}
       aria-label={t("switchLocaleAria")}
-      className="grid h-9 place-items-center rounded-md border border-border px-2.5 font-mono text-xs uppercase text-muted transition-colors hover:border-border-strong hover:text-fg"
+      className="icon-button text-sm font-semibold uppercase"
     >
       {target}
     </Link>

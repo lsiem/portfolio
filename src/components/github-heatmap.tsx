@@ -19,7 +19,7 @@ export function GithubHeatmap({
   summary: string;
 }) {
   return (
-    <figure className="panel overflow-hidden p-5 sm:p-6">
+    <figure className="max-w-full overflow-hidden">
       <div className="overflow-x-auto pb-1">
         <div
           aria-hidden="true"
@@ -35,7 +35,7 @@ export function GithubHeatmap({
                     gridRowStart: day.weekday + 1,
                     background:
                       level === 0
-                        ? "var(--surface-2)"
+                        ? "var(--line)"
                         : `color-mix(in srgb, var(--accent) ${OPACITY[level] * 100}%, transparent)`,
                   }}
                   className="size-[11px] rounded-[2px]"
@@ -45,7 +45,7 @@ export function GithubHeatmap({
           )}
         </div>
       </div>
-      <figcaption className="mt-4 font-mono text-xs text-muted">{summary}</figcaption>
+      <figcaption className="mt-4 text-sm text-muted">{summary}</figcaption>
     </figure>
   );
 }

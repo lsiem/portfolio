@@ -5,23 +5,9 @@ import { useTranslations } from "next-intl";
 import type { MatrixRow } from "@/lib/content";
 import type { SkillArea, SkillLevel } from "../../content/shared/types";
 import { Search } from "./icons";
+import { LevelMeter } from "./level-meter";
 
 const LEVELS: SkillLevel[] = [1, 2, 3, 4];
-
-function LevelMeter({ level, label }: { level: SkillLevel; label: string }) {
-  return (
-    <span role="img" aria-label={label} className="flex shrink-0 gap-[3px]">
-      {LEVELS.map((step) => (
-        <span
-          key={step}
-          className={`h-3.5 w-1.5 rounded-[2px] ${
-            step <= level ? "bg-accent" : "bg-border-strong/60"
-          }`}
-        />
-      ))}
-    </span>
-  );
-}
 
 export function SkillMatrixExplorer({ rows }: { rows: MatrixRow[] }) {
   const t = useTranslations("matrix");
@@ -62,30 +48,31 @@ export function SkillMatrixExplorer({ rows }: { rows: MatrixRow[] }) {
   ];
 
   const pill = (active: boolean) =>
-    `h-9 rounded-md border px-3 font-mono text-xs transition-colors ${
-      active
-        ? "border-accent bg-accent-soft text-accent"
-        : "border-border text-muted hover:border-border-strong hover:text-fg"
+    `grid h-11 place-items-center rounded border px-3 font-medium ${
+      active ? "border-accent bg-accent text-accent-fg" : "border-line text-muted hover:text-fg"
     }`;
 
   return (
     <div>
-      <div className="panel z-30 flex flex-col gap-4 bg-surface/95 p-4 backdrop-blur-md lg:sticky lg:top-[4.5rem] lg:flex-row lg:items-end">
+      <div className="z-30 flex flex-col gap-4 rounded bg-surface p-4 lg:sticky lg:top-16 lg:shadow-md lg:flex-row lg:items-end">
         <label className="flex-1">
-          <span className="mb-1.5 block font-mono text-xs text-muted">{t("search")}</span>
+          <span className="mb-1.5 block text-sm text-muted">{t("search")}</span>
           <span className="relative block">
-            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-faint" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
             <input
               type="search"
+              name="q"
+              autoComplete="off"
+              spellCheck={false}
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={t("searchPlaceholder")}
-              className="h-10 w-full rounded-md border border-border bg-bg pl-9 pr-3 text-sm placeholder:text-faint focus:border-accent focus:outline-none"
+              className="h-11 w-full rounded border border-line bg-bg pl-9 pr-3 placeholder:text-muted"
             />
           </span>
         </label>
         <fieldset>
-          <legend className="mb-1.5 font-mono text-xs text-muted">{t("area")}</legend>
+          <legend className="mb-1.5 text-sm text-muted">{t("area")}</legend>
           <div className="flex flex-wrap gap-1.5">
             {areas.map((option) => (
               <button
@@ -101,7 +88,7 @@ export function SkillMatrixExplorer({ rows }: { rows: MatrixRow[] }) {
           </div>
         </fieldset>
         <fieldset>
-          <legend className="mb-1.5 font-mono text-xs text-muted">{t("minLevel")}</legend>
+          <legend className="mb-1.5 text-sm text-muted">{t("minLevel")}</legend>
           <div className="flex gap-1.5">
             {LEVELS.map((level) => (
               <button
@@ -112,35 +99,35 @@ export function SkillMatrixExplorer({ rows }: { rows: MatrixRow[] }) {
                 onClick={() => setMinLevel(level)}
                 className={pill(minLevel === level)}
               >
-                {"+".repeat(level)}
+                <LevelMeter level={level} />
               </button>
             ))}
           </div>
         </fieldset>
       </div>
 
-      <div className="mt-6 flex items-center justify-between gap-4 font-mono text-xs text-muted">
+      <div className="mt-6 flex items-center justify-between gap-4 text-sm text-muted">
         <p aria-live="polite">{t("result", { count: groups.total })}</p>
         {filtersActive && (
-          <button type="button" onClick={reset} className="text-accent underline-offset-4 hover:underline">
+          <button type="button" onClick={reset} className="text-link py-1">
             {t("reset")}
           </button>
         )}
       </div>
 
       {groups.total === 0 ? (
-        <p className="panel mt-4 p-10 text-center text-muted">{t("empty")}</p>
+        <p className="mt-4 py-10 text-lg text-muted">{t("empty")}</p>
       ) : (
-        <div className="mt-4 columns-1 gap-4 sm:columns-2 lg:columns-3">
+        <div className="mt-4 columns-1 gap-12 sm:columns-2 lg:columns-3">
           {groups.list.map(([id, group]) => (
-            <section key={id} className="panel mb-4 break-inside-avoid p-5">
-              <h2 className="flex items-baseline justify-between gap-3 font-mono text-xs uppercase tracking-wider text-accent">
+            <section key={id} className="mb-10 break-inside-avoid">
+              <h2 className="flex items-baseline justify-between gap-3 text-lg font-semibold text-accent">
                 {group.category}
-                <span className="text-faint">{group.rows.length}</span>
+                <span className="text-base font-normal tabular-nums text-muted">{group.rows.length}</span>
               </h2>
-              <ul className="mt-3 divide-y divide-border">
+              <ul className="mt-2">
                 {group.rows.map((row) => (
-                  <li key={row.name} className="flex items-center justify-between gap-4 py-2 text-[15px]">
+                  <li key={row.name} className="flex items-center justify-between gap-4 py-1.5">
                     <span>{row.name}</span>
                     <LevelMeter level={row.level} label={t("levelAria", { level: row.level })} />
                   </li>

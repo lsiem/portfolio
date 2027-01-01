@@ -9,8 +9,8 @@ Next.js 16 site with a typed, Git-based content model.
 - **next-intl** for `/de` and `/en` (German is the default)
 - **Content Collections** for MDX prose (case studies, about, legal pages)
 - **Tailwind CSS 4**; design tokens live in `src/app/globals.css`
-  (dark by default, light via the header toggle)
-- **Geist Sans / Geist Mono**, bundled locally — no third-party font requests
+  (light by default, dark via the header toggle)
+- **Archivo** (variable, OFL) in `src/fonts/` — no third-party font requests
 - Animations are CSS only and respect `prefers-reduced-motion`
 
 ## Commands
@@ -21,6 +21,7 @@ Next.js 16 site with a typed, Git-based content model.
 | `pnpm build` | Production build (runs `check:content` first) |
 | `pnpm start` | Serve the production build |
 | `pnpm check:content` | DE/EN parity check for `content/` and `messages/`, plus the blocklist scan |
+| `pnpm build:led` | Regenerate the LED name on the home page (`src/lib/led-name.ts`) |
 | `pnpm lint` | ESLint |
 | `pnpm test` | Playwright smoke tests against the production build |
 

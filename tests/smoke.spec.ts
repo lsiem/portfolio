@@ -64,12 +64,12 @@ test("sub-pages carry a share image", async ({ page }) => {
 test("theme toggle updates and restores the browser chrome colour", async ({ page }) => {
   await page.goto("/de");
   const themeColor = page.locator('meta[name="theme-color"]');
-  await expect(themeColor).toHaveAttribute("content", "#07090b");
-  await page.getByRole("button", { name: "Helles Design aktivieren" }).click();
-  await expect(themeColor).toHaveAttribute("content", "#f5f8f8");
+  await expect(themeColor).toHaveAttribute("content", "#f2f5fa");
+  await page.getByRole("button", { name: "Dunkles Design aktivieren" }).click();
+  await expect(themeColor).toHaveAttribute("content", "#0e1730");
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await expect(themeColor).toHaveAttribute("content", "#f5f8f8");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(themeColor).toHaveAttribute("content", "#0e1730");
 });
 
 test("locale switcher keeps the current page", async ({ page }) => {
@@ -119,3 +119,85 @@ for (const locale of ["de", "en"] as const) {
     await expect(page.locator('a[href$=".pdf"]').first()).toHaveAttribute("href", path);
   });
 }
+
+test("projects come before the career and are grouped by place", async ({ page }) => {
+  await page.goto("/en");
+  await expect(page.locator("main section[id]").first()).toHaveAttribute("id", "projects");
+  await expect(page.locator("#projects h3")).toHaveText([
+    "In health-insurance IT",
+    "In the shop",
+    "In the sports hall",
+    "On the web",
+  ]);
+  await expect(page.locator("#projects h4")).toHaveCount(8);
+});
+
+test("only the current role starts open and older ones expand", async ({ page }) => {
+  await page.goto("/en");
+  const rows = page.locator("#career details");
+  await expect(rows).toHaveCount(5);
+  await expect(page.locator("#career details[open]")).toHaveCount(1);
+  await expect(rows.first()).toHaveAttribute("open", "");
+  const cto = rows.filter({ hasText: "Chief Technology Officer" });
+  await cto.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  await expect(cto.getByText("As the sole developer", { exact: false })).toBeVisible();
+});
+
+test.describe("phone", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("menu opens, closes on Escape and returns focus", async ({ page }) => {
+    await page.goto("/en");
+    const button = page.getByRole("button", { name: "Menu" });
+    await button.click();
+    await expect(button).toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByRole("link", { name: "Career", exact: true })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(button).toHaveAttribute("aria-expanded", "false");
+    await expect(button).toBeFocused();
+  });
+
+  test("menu link jumps to the section and closes the menu", async ({ page }) => {
+    await page.goto("/en");
+    await page.getByRole("button", { name: "Menu" }).click();
+    await page.getByRole("link", { name: "Career", exact: true }).click();
+    await expect(page).toHaveURL(/\/en#career$/);
+    await expect(page.locator("#mobile-menu")).toBeHidden();
+    await expect(page.locator("#career-title")).toBeInViewport();
+  });
+});
+
+test("no page scrolls sideways", async ({ page }) => {
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const route of ["/de", "/de/skills", "/de/case-studies/vidama-mediathek", "/de/datenschutz"]) {
+      await page.goto(route);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow, `${route} at ${width}px`).toBe(0);
+      const board = page.locator(".led-board");
+      if (await board.count()) {
+        const clipped = await board.evaluate((node) => node.scrollWidth - node.clientWidth);
+        expect(clipped, `board at ${width}px`).toBeLessThanOrEqual(0);
+      }
+    }
+  }
+});
+
+test("pages request nothing from third parties", async ({ page, baseURL }) => {
+  const foreign: string[] = [];
+  page.on("request", (request) => {
+    const url = request.url();
+    if (!url.startsWith(baseURL!) && !/^(data|blob):/.test(url)) foreign.push(url);
+  });
+  await page.goto("/en", { waitUntil: "networkidle" });
+  expect(foreign).toEqual([]);
+});
+
+test("reduced motion shows the finished board", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en");
+  await expect(page.locator(".led-words")).toHaveCSS("animation-name", "none");
+});

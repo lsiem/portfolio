@@ -5,7 +5,7 @@ import { THEME_COLORS } from "@/lib/theme";
 import { Moon, Sun } from "./icons";
 
 /**
- * Two-state theme switch. Dark is the default; the choice is stored in
+ * Two-state theme switch. Light is the default; the choice is stored in
  * localStorage and applied before paint by the inline script in the layout.
  * Both icons are rendered and toggled via CSS, so there is no hydration
  * mismatch and no state to sync.
@@ -15,7 +15,7 @@ export function ThemeToggle() {
 
   function toggle() {
     const root = document.documentElement;
-    const next = root.dataset.theme === "light" ? "dark" : "light";
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
     root.dataset.theme = next;
     document
       .querySelector('meta[name="theme-color"]')
@@ -31,12 +31,12 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="grid size-9 place-items-center rounded-md border border-border text-muted transition-colors hover:border-border-strong hover:text-fg"
+      className="icon-button"
     >
-      <span className="sr-only [[data-theme=light]_&]:hidden">{t("toLight")}</span>
-      <span className="sr-only hidden [[data-theme=light]_&]:inline">{t("toDark")}</span>
-      <Sun className="[[data-theme=light]_&]:hidden" />
-      <Moon className="hidden [[data-theme=light]_&]:block" />
+      <span className="sr-only [[data-theme=dark]_&]:hidden">{t("toDark")}</span>
+      <span className="sr-only hidden [[data-theme=dark]_&]:inline">{t("toLight")}</span>
+      <Moon className="[[data-theme=dark]_&]:hidden" />
+      <Sun className="hidden [[data-theme=dark]_&]:block" />
     </button>
   );
 }

@@ -12,7 +12,8 @@
     "skills": "Skills",
     "about": "About",
     "contact": "Contact",
-    "matrix": "Skill matrix"
+    "matrix": "Skill matrix",
+    "menu": "Menu"
   },
   "common": {
     "switchLocale": "Deutsch",
@@ -26,45 +27,33 @@
   },
   "hero": {
     "ctaProjects": "View projects",
-    "ctaCv": "CV (PDF)",
-    "ctaContact": "Contact",
-    "terminalLabel": "Profile at a glance",
-    "keyRole": "role",
-    "keyFocus": "focus",
-    "keyLocation": "location",
-    "keyExperience": "experience",
-    "keyStatus": "status",
-    "focus": "AI agents, platform operations, full-stack",
-    "experience": "5+ years",
-    "statYears": "years of experience",
-    "statProjects": "projects",
-    "statSkills": "rated skills",
-    "statCerts": "Red Hat certificates"
+    "ctaCv": "CV (PDF)"
   },
   "career": {
-    "title": "Career",
+    "intro": "From full-stack developer and CTO, through running container platforms, to product ownership for AI agents.",
     "stack": "Stack",
     "referenceOnRequest": "Full reference available on request",
     "quote": "“{text}”"
   },
   "projects": {
-    "title": "Projects",
-    "intro": "From an AI assistant to live media control: systems that run in real-world operation.",
+    "intro": "My software runs in health-insurance IT, shops and sports halls. Here is where, and what it does there.",
     "visit": "Visit project",
     "caseStudy": "Read case study",
-    "flagship": "Current product"
+    "flow": "How a campaign film travels",
+    "place": {
+      "health": "In health-insurance IT",
+      "shop": "In the shop",
+      "hall": "In the sports hall",
+      "web": "On the web"
+    }
   },
   "skills": {
-    "title": "Skills",
-    "intro": "Core skills with years of experience. The full matrix with every rated technology lives on its own page.",
-    "years": "{years} y",
-    "yearsAria": "{years, plural, one {# year} other {# years}} of experience",
-    "matrixTitle": "Full skill matrix",
-    "matrixText": "{count} rated entries from software engineering and IT infrastructure, searchable and filterable by proficiency.",
-    "matrixCta": "Open matrix"
+    "intro": "What I have worked with longest, in years.",
+    "years": "{years, plural, one {# year} other {# years}}",
+    "matrixText": "All {count} rated technologies, searchable and filterable by proficiency.",
+    "matrixCta": "Open skill matrix"
   },
   "matrix": {
-    "eyebrow": "Skill matrix",
     "title": "Every technology, honestly rated",
     "intro": "Based on two self-assessment matrices for software engineering and IT infrastructure. Only entries with a rating are listed.",
     "search": "Search technology",
@@ -86,12 +75,10 @@
     "back": "Back to overview"
   },
   "credentials": {
-    "title": "Certificates & methods",
     "certificates": "Certificates",
     "methods": "Product & methods"
   },
   "about": {
-    "title": "About",
     "readMore": "More about me",
     "photoAlt": "Comic-style portrait of Lasse Siemoneit"
   },
@@ -100,7 +87,6 @@
     "summary": "{count} contributions in the last 12 months"
   },
   "contact": {
-    "title": "Contact",
     "headline": "Let's talk about what you're building.",
     "intro": "Product ownership, platform or software: I'm happy to hear from you.",
     "copyEmail": "Copy email",
@@ -119,7 +105,6 @@
     "skipToContent": "Skip to content"
   },
   "caseStudy": {
-    "eyebrow": "Case study",
     "role": "Role",
     "period": "Period",
     "stack": "Stack",

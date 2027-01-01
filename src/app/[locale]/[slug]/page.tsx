@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MDXContent } from "@content-collections/mdx/react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowLeft } from "@/components/icons";
-import { Link } from "@/i18n/navigation";
+import { BackLink } from "@/components/back-link";
 import { routing } from "@/i18n/routing";
 import { getPage, getPages } from "@/lib/content";
 import { localeAlternates, openGraphMetadata, siteMetadataBase } from "@/lib/seo";
@@ -42,17 +41,10 @@ export default async function ProsePage({ params }: Props) {
   const nav = await getTranslations("nav");
 
   return (
-    <main id="main-content" tabIndex={-1} className="relative isolate outline-none">
-      <div aria-hidden="true" className="bg-grid absolute inset-x-0 top-0 -z-10 h-96" />
-      <div className="mx-auto w-full max-w-3xl px-4 pb-24 pt-12 sm:px-6 sm:pt-16">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-fg"
-        >
-          <ArrowLeft />
-          {nav("home")}
-        </Link>
-        <h1 className="mt-8 border-b border-border pb-8 text-4xl font-semibold tracking-tight sm:text-5xl">
+    <main id="main-content" tabIndex={-1} className="outline-none">
+      <div className="mx-auto w-full max-w-4xl px-4 pb-24 pt-12 sm:px-6 sm:pt-16">
+        <BackLink href="/">{nav("home")}</BackLink>
+        <h1 className="display mt-6 text-4xl sm:text-5xl">
           {page.title}
         </h1>
         <article className="prose mt-10">

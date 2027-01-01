@@ -40,6 +40,10 @@ export type CareerReference = {
   date: YearMonth;
 };
 
+/** Where a project runs; the home page groups projects by this, in this order. */
+export const PROJECT_PLACES = ["health", "shop", "hall", "web"] as const;
+export type ProjectPlace = (typeof PROJECT_PLACES)[number];
+
 export type Project = {
   slug: string;
   title: string;
@@ -48,7 +52,10 @@ export type Project = {
   summary: string;
   tags: string[];
   url?: string;
-  /** flagship = full-width, feature = half-width, compact = third-width. */
+  place: ProjectPlace;
+  /** How content travels through the system, as short steps in order. */
+  flow?: [string, string, string];
+  /** flagship = largest type, feature = full entry, compact = list row. */
   size: "flagship" | "feature" | "compact";
   /** Slug of a case study under content/<locale>/case-studies, if one exists. */
   caseStudy?: string;
@@ -81,7 +88,7 @@ export type ContactInfo = {
   role: string;
   valueProp: string;
   location: string;
-  /** Current position, shown as the status line in the hero. */
+  /** Current position, shown under the role in the hero. */
   status: string;
   email: string;
   github: string;
